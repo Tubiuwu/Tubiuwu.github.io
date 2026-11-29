@@ -6,7 +6,7 @@
   <title>Aras</title>
   <meta name="description" content="everything about me">
   <meta name="theme-color" content="#000">
-  <link rel="icon" href="images/pfp.jpg" type="image/jpeg">
+  <link rel="icon" href="https://raw.githubusercontent.com/Tubiuwu/Tubiuwu.github.io/refs/heads/main/pfp.jpg" type="image/jpeg">
   <style>
     @font-face {
       font-family: Sora;
@@ -156,10 +156,10 @@
 
     .section-heading {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px 20px;
+      gap: 10px 14px;
       margin-bottom: 20px;
     }
 
@@ -170,10 +170,35 @@
       margin: 0;
     }
 
+    .spotify-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .spotify-badge svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .spotify-badge sup {
+      font-size: 7px;
+      font-weight: 400;
+      color: #bbb;
+      margin-left: 1px;
+    }
+
     .home-directory {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 26px 36px;
+      align-items: start;
     }
 
     .home-directory h3 {
@@ -181,6 +206,10 @@
       margin: 0 0 8px;
       color: #aaa;
     }
+
+    .dir-social { grid-column: 1; grid-row: 1; }
+    .dir-music  { grid-column: 2; grid-row: 1; }
+    .dir-games  { grid-column: 1; grid-row: 2; margin-top: 12px; }
 
     .home-link {
       display: flex;
@@ -375,6 +404,7 @@
       display: grid;
       gap: 4px;
       min-width: 0;
+      flex: 1;
     }
     .spotify-title {
       font-size: 13px;
@@ -414,6 +444,7 @@
       padding-left: 14px;
       border-left: 1px solid #252525;
       min-height: 3.2em;
+      width: 100%;
     }
     .lyrics-panel[hidden] {
       display: none;
@@ -574,6 +605,122 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    /* Event tracer overlay */
+    .tracer-toggle {
+      position: fixed;
+      left: 0;
+      top: 44%;
+      transform: translateY(-50%);
+      z-index: 60;
+      width: 28px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      padding: 0;
+      opacity: 0.85;
+      transition: opacity 160ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tracer-toggle:hover,
+    .tracer-toggle:focus-visible {
+      opacity: 1;
+    }
+
+    .tracer-toggle svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tracer-toggle[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .tracer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms ease;
+    }
+
+    .tracer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .tracer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(560px, 90vw);
+      z-index: 50;
+      padding: 40px 36px 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+      background: rgba(14, 14, 16, 0.72);
+      backdrop-filter: blur(22px) saturate(120%);
+      -webkit-backdrop-filter: blur(22px) saturate(120%);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      transform: translateX(-100%);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .tracer-overlay.is-open {
+      transform: translateX(0);
+    }
+
+    .tracer-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .tracer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tracer-card {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      gap: 8px;
+    }
+
+    .tracer-name {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .tracer-time {
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      transition: color 300ms ease;
+    }
+
     @media (max-width: 900px) {
       .home { gap: 40px; grid-template-columns: 180px minmax(0, 1fr); }
     }
@@ -588,20 +735,39 @@
       .home-intro {
         position: static;
         display: grid;
-        grid-template-columns: 80px 1fr;
+        grid-template-columns: 80px minmax(0, 1fr);
         gap: 0 20px;
         align-items: center;
       }
       .image-frame--home { width: 80px; height: 80px; }
       .home-intro h1 { margin: 0; font-size: 36px; }
       .home-name { margin-top: 0; }
+      .spotify-widget { grid-column: 1 / -1; margin-top: 18px; }
       .home-content { gap: 40px; }
-      .home-directory { gap: 22px 20px; }
+      .home-directory {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 20px;
+      }
+      .dir-social { grid-column: 1; grid-row: 1; }
+      .dir-music  { grid-column: 2; grid-row: 1 / span 2; }
+      .dir-games  { grid-column: 1; grid-row: 2; margin-top: 18px; }
       .artist-grid { gap: 12px 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .tracer-overlay { padding: 32px 20px 32px 32px; }
+      .tracer-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 420px) {
       .home-directory { grid-template-columns: 1fr; }
+      .dir-social,
+      .dir-music,
+      .dir-games {
+        grid-column: auto;
+        grid-row: auto;
+        margin-top: 0;
+      }
     }
 
     @media (max-width: 360px) {
@@ -614,11 +780,45 @@
   </style>
 </head>
 <body>
+  <button class="tracer-toggle" id="tracer-toggle" type="button" aria-expanded="false" aria-controls="tracer-overlay" aria-label="Toggle event timers">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M16 4 6 12l10 8V4z"/>
+    </svg>
+  </button>
+
+  <div class="tracer-backdrop" id="tracer-backdrop"></div>
+
+  <aside class="tracer-overlay" id="tracer-overlay" aria-label="Event Tracer Faw" aria-hidden="true">
+    <h2 class="tracer-title">Event Tracer Faw</h2>
+    <div class="tracer-grid">
+      <div class="tracer-card">
+        <span class="tracer-name">Caeranthil</span>
+        <span class="tracer-time" id="timer-caeranthil">--:--:--</span>
+      </div>
+      <div class="tracer-card">
+        <span class="tracer-name">Etris</span>
+        <span class="tracer-time" id="timer-etris">--:--:--</span>
+      </div>
+      <div class="tracer-card">
+        <span class="tracer-name">Carnival</span>
+        <span class="tracer-time" id="timer-carnival">--:--:--</span>
+      </div>
+      <div class="tracer-card">
+        <span class="tracer-name">Parasol</span>
+        <span class="tracer-time" id="timer-parasol">--:--:--</span>
+      </div>
+      <div class="tracer-card">
+        <span class="tracer-name">Royale</span>
+        <span class="tracer-time" id="timer-royale">--:--:--</span>
+      </div>
+    </div>
+  </aside>
+
   <main>
     <div class="home">
       <section class="home-intro" aria-labelledby="intro-title">
-        <a class="image-frame image-frame--home profile-trigger" href="images/pfp.jpg" data-profile-trigger aria-haspopup="dialog" aria-controls="profile-viewer" aria-label="View Aras's profile picture">
-          <img class="home-portrait" src="images/pfp.jpg" width="160" height="160" alt="Aras's profile picture">
+        <a class="image-frame image-frame--home profile-trigger" href="https://raw.githubusercontent.com/Tubiuwu/Tubiuwu.github.io/refs/heads/main/pfp.jpg" data-profile-trigger aria-haspopup="dialog" aria-controls="profile-viewer" aria-label="View Aras's profile picture">
+          <img class="home-portrait" id="home-pfp" src="https://raw.githubusercontent.com/Tubiuwu/Tubiuwu.github.io/refs/heads/main/pfp.jpg" width="160" height="160" alt="Aras's profile picture">
         </a>
         <div class="home-name">
           <h1 id="intro-title">Aras</h1>
@@ -666,7 +866,7 @@
           </div>
 
           <div class="home-directory">
-            <section>
+            <section class="dir-social">
               <h3>Social</h3>
               <a class="home-link" href="https://discord.com/users/941422456802005063" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
@@ -686,13 +886,21 @@
               </a>
             </section>
 
-            <section>
+            <section class="dir-music">
               <h3>Music & Anime</h3>
               <a class="home-link" href="https://open.spotify.com/user/ypzl18cpzin19zec9bfb31575" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14.5c1.5 1 4.5 1.5 6.5.5"/><path d="M8 11.5c2 1 5.5 1.5 8 .5"/><path d="M8 8.5c2.5 1 6.5 1.5 9 .5"/></svg>
                 <span class="home-link-text">
                   <span>Spotify</span>
                   <small>profile</small>
+                </span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+              <a class="home-link" href="https://www.last.fm/user/Tubiu" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14c1.5 1.5 4.5 1.5 6 0s1.5-4 0-5.5c-1.2-1.2-3.5-1-4.5.5"/></svg>
+                <span class="home-link-text">
+                  <span>Last.fm</span>
+                  <small>Tubiu</small>
                 </span>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
               </a>
@@ -706,7 +914,7 @@
               </a>
             </section>
 
-            <section>
+            <section class="dir-games">
               <h3>Games</h3>
               <a class="home-link" href="https://steamcommunity.com/id/Tubiu/" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
@@ -731,99 +939,12 @@
         <section aria-labelledby="artists-title">
           <div class="section-heading">
             <h2 id="artists-title">Favourite artists</h2>
+            <span class="spotify-badge" aria-label="Spotify">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+              <span>Spotify<sup>®</sup></span>
+            </span>
           </div>
-          <ul class="artist-grid">
-            <li>
-              <a class="artist-card" href="https://open.spotify.com/artist/7HcbQJiChdkCTU40v2tsvc" target="_blank" rel="noopener noreferrer" aria-label="Trophy Wife on Spotify">
-                <span class="artist-text">
-                  <span class="artist-name">Trophy Wife</span>
-                  <span class="artist-action">Open Spotify
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-                  </span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="artist-card" href="https://open.spotify.com/artist/4q7OM8u3X98MUGAH6IePgF" target="_blank" rel="noopener noreferrer" aria-label="The Neverminds on Spotify">
-                <span class="artist-text">
-                  <span class="artist-name">The Neverminds</span>
-                  <span class="artist-action">Open Spotify
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-                  </span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="artist-card" href="https://open.spotify.com/artist/6l3HvQ5sa6mXTsMTB19rO5" target="_blank" rel="noopener noreferrer" aria-label="J. Cole on Spotify">
-                <span class="artist-text">
-                  <span class="artist-name">J. Cole</span>
-                  <span class="artist-action">Open Spotify
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-                  </span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="artist-card" href="https://open.spotify.com/artist/3xSs5iXfAy7FPN8cUqBEfm" target="_blank" rel="noopener noreferrer" aria-label="宇宙ネコ子 on Spotify">
-                <span class="artist-text">
-                  <span class="artist-name">宇宙ネコ子</span>
-                  <span class="artist-action">Open Spotify
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-                  </span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="artist-card" href="https://open.spotify.com/artist/3TJZG17pjOKXwx1ELKJPfm" target="_blank" rel="noopener noreferrer" aria-label="Wisp on Spotify">
-                <span class="artist-text">
-                  <span class="artist-name">Wisp</span>
-                  <span class="artist-action">Open Spotify
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-                  </span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="artist-card" href="https://open.spotify.com/artist/2h93pZq0e7k5yf4dywlkpM" target="_blank" rel="noopener noreferrer" aria-label="Frank Ocean on Spotify">
-                <span class="artist-text">
-                  <span class="artist-name">Frank Ocean</span>
-                  <span class="artist-action">Open Spotify
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-                  </span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="artist-card" href="https://open.spotify.com/artist/00epidt1rfpJJKIfi7dSQJ" target="_blank" rel="noopener noreferrer" aria-label="Seventeen Years Old and Berlin Wall on Spotify">
-                <span class="artist-text">
-                  <span class="artist-name">Seventeen Years Old and Berlin Wall</span>
-                  <span class="artist-action">Open Spotify
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-                  </span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="artist-card" href="https://open.spotify.com/artist/1JP8TbSISsEiRBI1duEbw7" target="_blank" rel="noopener noreferrer" aria-label="Uchu Nekoko on Spotify">
-                <span class="artist-text">
-                  <span class="artist-name">Uchu Nekoko</span>
-                  <span class="artist-action">Open Spotify
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-                  </span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="artist-card" href="https://open.spotify.com/artist/7FLc0ZM9hJw9ZxLm0kH9vQ" target="_blank" rel="noopener noreferrer" aria-label="Misfits on Spotify">
-                <span class="artist-text">
-                  <span class="artist-name">Misfits</span>
-                  <span class="artist-action">Open Spotify
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-                  </span>
-                </span>
-              </a>
-            </li>
-          </ul>
+          <ul class="artist-grid" id="artist-grid"></ul>
         </section>
       </div>
     </div>
@@ -842,14 +963,32 @@
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 6-12 12M6 6l12 12"/></svg>
       </button>
     </div>
-    <img class="viewer-image" src="images/pfp.jpg" alt="Aras's profile picture">
+    <img class="viewer-image" id="viewer-pfp" src="https://raw.githubusercontent.com/Tubiuwu/Tubiuwu.github.io/refs/heads/main/pfp.jpg" alt="Aras's profile picture">
   </dialog>
 
   <script>
-    // Profile picture viewer
+    const PFP_URL = 'https://raw.githubusercontent.com/Tubiuwu/Tubiuwu.github.io/refs/heads/main/pfp.jpg';
+
+    const LASTFM_USER = 'Tubiu';
+    const LASTFM_API_KEY = 'a568909d935bb6fd65edc471c09f4c30';
+    const LASTFM_PERIOD = 'overall';
+    const ARTIST_LIMIT = 8;
+
+    const SPOTIFY_CLIENT_ID = '4690844c2eb54076a758c37e55111561';
+    const SPOTIFY_CLIENT_SECRET = '23dc4aba50cb45adb2644fd59288d418';
+
+    // profile picture
+    const homePfp = document.getElementById('home-pfp');
+    const viewerPfp = document.getElementById('viewer-pfp');
     const trigger = document.querySelector('[data-profile-trigger]');
     const viewer = document.getElementById('profile-viewer');
     const closeBtn = document.querySelector('[data-viewer-close]');
+
+    if (PFP_URL) {
+      if (homePfp) homePfp.src = PFP_URL;
+      if (viewerPfp) viewerPfp.src = PFP_URL;
+      if (trigger) trigger.href = PFP_URL;
+    }
 
     trigger?.addEventListener('click', (e) => {
       e.preventDefault();
@@ -860,7 +999,224 @@
       if (e.target === viewer) viewer.close();
     });
 
-    // Lanyard – live Discord presence + Spotify + Lyrics
+    // event timers
+    const tracerToggle = document.getElementById('tracer-toggle');
+    const tracerOverlay = document.getElementById('tracer-overlay');
+    const tracerBackdrop = document.getElementById('tracer-backdrop');
+
+    function setTracerOpen(open) {
+      tracerToggle.setAttribute('aria-expanded', String(open));
+      tracerOverlay.classList.toggle('is-open', open);
+      tracerOverlay.setAttribute('aria-hidden', String(!open));
+      tracerBackdrop.classList.toggle('is-open', open);
+    }
+
+    tracerToggle?.addEventListener('click', () => {
+      const isOpen = tracerToggle.getAttribute('aria-expanded') === 'true';
+      setTracerOpen(!isOpen);
+    });
+
+    tracerBackdrop?.addEventListener('click', () => setTracerOpen(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && tracerOverlay.classList.contains('is-open')) {
+        setTracerOpen(false);
+      }
+    });
+
+    const anchors = {
+      caeranthil: { anchor: 1777953600, interval: 7200 },
+      etris:      { anchor: 1777957200, interval: 7200 },
+      carnival:   { anchor: 1777957200, interval: 5400 },
+      parasol:    { anchor: 1777959000, interval: 5400 },
+      royale:     { anchor: 1777960800, interval: 5400 }
+    };
+
+    function formatTime(seconds) {
+      const h = Math.floor(seconds / 3600);
+      const m = Math.floor((seconds % 3600) / 60);
+      const s = seconds % 60;
+      return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function getTimerColor(timeRemaining) {
+      const threshold = 900;
+      if (timeRemaining >= threshold) return '#ffffff';
+      const t = Math.max(0, Math.min(1, timeRemaining / threshold));
+      const r = Math.round(244 + (255 - 244) * t);
+      const g = Math.round(63 + (255 - 63) * t);
+      const b = Math.round(94 + (255 - 94) * t);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function updateTimers() {
+      const now = Math.floor(Date.now() / 1000);
+      for (const [eventName, data] of Object.entries(anchors)) {
+        const elapsed = now - data.anchor;
+        const nextEvent = elapsed < 0
+          ? data.anchor
+          : now + (data.interval - (((elapsed % data.interval) + data.interval) % data.interval));
+
+        const element = document.getElementById(`timer-${eventName}`);
+        if (!element) continue;
+
+        const timeRemaining = nextEvent - now;
+        element.textContent = formatTime(timeRemaining);
+        element.style.color = getTimerColor(timeRemaining);
+      }
+    }
+
+    updateTimers();
+    setInterval(updateTimers, 1000);
+
+    // last.fm top artists + spotify artist lookup
+    const fallbackIcon = 'data:image/svg+xml,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="20" fill="#181818"/><circle cx="20" cy="20" r="6" fill="#333"/></svg>'
+    );
+
+    let spotifyToken = null;
+    let spotifyTokenExpires = 0;
+    const spotifyArtistCache = new Map();
+
+    async function getSpotifyToken() {
+      if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET) return null;
+      if (spotifyToken && Date.now() < spotifyTokenExpires) return spotifyToken;
+
+      try {
+        const creds = btoa(`${SPOTIFY_CLIENT_ID}:${SPOTIFY_CLIENT_SECRET}`);
+        const res = await fetch('https://accounts.spotify.com/api/token', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Basic ${creds}`,
+            'Content-Type': 'application/x-www-form-urlencoded'
+          },
+          body: 'grant_type=client_credentials'
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (!data.access_token) return null;
+        spotifyToken = data.access_token;
+        spotifyTokenExpires = Date.now() + ((data.expires_in || 3600) - 60) * 1000;
+        return spotifyToken;
+      } catch {
+        return null;
+      }
+    }
+
+    async function searchSpotifyArtist(artistName) {
+      const key = artistName.toLowerCase();
+      if (spotifyArtistCache.has(key)) return spotifyArtistCache.get(key);
+
+      const fallbackUrl = `https://open.spotify.com/search/${encodeURIComponent(artistName)}`;
+      const token = await getSpotifyToken();
+      if (!token) {
+        const resObj = { url: fallbackUrl, image: null };
+        spotifyArtistCache.set(key, resObj);
+        return resObj;
+      }
+
+      try {
+        const q = new URLSearchParams({ q: artistName, type: 'artist', limit: '1' });
+        const res = await fetch(`https://api.spotify.com/v1/search?${q}`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!res.ok) {
+          const resObj = { url: fallbackUrl, image: null };
+          spotifyArtistCache.set(key, resObj);
+          return resObj;
+        }
+        const data = await res.json();
+        const item = data?.artists?.items?.[0];
+        const url = item?.external_urls?.spotify || fallbackUrl;
+        const image = item?.images?.[0]?.url || null;
+        const resObj = { url, image };
+        spotifyArtistCache.set(key, resObj);
+        return resObj;
+      } catch {
+        const resObj = { url: fallbackUrl, image: null };
+        spotifyArtistCache.set(key, resObj);
+        return resObj;
+      }
+    }
+
+    async function fetchLastFmTopArtists() {
+      try {
+        const params = new URLSearchParams({
+          method: 'user.gettopartists',
+          user: LASTFM_USER,
+          api_key: LASTFM_API_KEY,
+          period: LASTFM_PERIOD,
+          limit: String(ARTIST_LIMIT),
+          format: 'json'
+        });
+        const res = await fetch(`https://ws.audioscrobbler.com/2.0/?${params}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const list = data?.topartists?.artist;
+        if (!Array.isArray(list)) return [];
+        return list.map((a) => ({ name: a.name }));
+      } catch {
+        return [];
+      }
+    }
+
+    async function renderArtists() {
+      const grid = document.getElementById('artist-grid');
+      if (!grid) return;
+
+      const artists = await fetchLastFmTopArtists();
+      grid.innerHTML = '';
+
+      for (const artist of artists) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.className = 'artist-card';
+        a.href = `https://open.spotify.com/search/${encodeURIComponent(artist.name)}`;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.setAttribute('aria-label', `${artist.name} on Spotify`);
+
+        const frame = document.createElement('span');
+        frame.className = 'image-frame image-frame--artist';
+
+        const img = document.createElement('img');
+        img.src = fallbackIcon;
+        img.alt = artist.name;
+        img.width = 40;
+        img.height = 40;
+        img.loading = 'lazy';
+        img.onerror = () => { img.src = fallbackIcon; };
+
+        frame.appendChild(img);
+
+        const textWrap = document.createElement('span');
+        textWrap.className = 'artist-text';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'artist-name';
+        nameSpan.textContent = artist.name;
+
+        const actionSpan = document.createElement('span');
+        actionSpan.className = 'artist-action';
+        actionSpan.innerHTML = 'Open Spotify <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
+
+        textWrap.appendChild(nameSpan);
+        textWrap.appendChild(actionSpan);
+
+        a.appendChild(frame);
+        a.appendChild(textWrap);
+        li.appendChild(a);
+        grid.appendChild(li);
+
+        searchSpotifyArtist(artist.name).then((info) => {
+          if (info.url) a.href = info.url;
+          if (info.image) img.src = info.image;
+        });
+      }
+    }
+
+    renderArtists();
+
+    // lanyard presence + spotify + lyrics
     const DISCORD_ID = '941422456802005063';
     const statusEl = document.getElementById('discord-status');
     const statusDot = document.getElementById('status-dot');
@@ -886,7 +1242,7 @@
     let progressInterval = null;
     let lyricsInterval = null;
     let currentTrackId = null;
-    let lyricsLines = [];   // [{time: ms, text: string}]
+    let lyricsLines = [];
     let trackStart = 0;
     let trackEnd = 0;
     const lyricsCache = new Map();
@@ -907,32 +1263,71 @@
       return lines.sort((a, b) => a.time - b.time);
     }
 
+    function normalizeTitle(title) {
+      return title
+        .replace(/\s*\([^)]*\)\s*/g, ' ')
+        .replace(/\s*\[[^\]]*\]\s*/g, ' ')
+        .replace(/\s*-\s*(remaster(ed)?|live|edit|version|feat\..*|ft\..*)$/i, '')
+        .trim();
+    }
+
+    function primaryArtist(artistStr) {
+      return artistStr.split(/,|&|\s+feat\.?\s+|\s+ft\.?\s+/i)[0].trim();
+    }
+
     async function fetchLyrics(artist, song, durationSec) {
-      const key = `${artist}::${song}`.toLowerCase();
+      const key = `${artist}::${song}::${Math.round(durationSec || 0)}`.toLowerCase();
       if (lyricsCache.has(key)) return lyricsCache.get(key);
 
-      try {
-        const params = new URLSearchParams({
-          artist_name: artist,
-          track_name: song,
-        });
-        if (durationSec) params.set('duration', Math.round(durationSec));
+      const cleanSong = normalizeTitle(song);
+      const mainArtist = primaryArtist(artist);
 
-        const res = await fetch(`https://lrclib.net/api/get?${params}`, {
+      const attempts = [
+        { artist_name: artist, track_name: song, duration: durationSec },
+        { artist_name: mainArtist, track_name: cleanSong, duration: durationSec },
+        { artist_name: mainArtist, track_name: cleanSong }
+      ];
+
+      for (const paramsObj of attempts) {
+        try {
+          const params = new URLSearchParams({
+            artist_name: paramsObj.artist_name,
+            track_name: paramsObj.track_name
+          });
+          if (paramsObj.duration) params.set('duration', String(Math.round(paramsObj.duration)));
+
+          const res = await fetch(`https://lrclib.net/api/get?${params}`, {
+            headers: { 'User-Agent': 'ArasPersonalSite/1.0' }
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const lines = parseLRC(data.syncedLyrics || '');
+            if (lines.length) {
+              lyricsCache.set(key, lines);
+              return lines;
+            }
+          }
+        } catch {}
+      }
+
+      try {
+        const searchParams = new URLSearchParams({ q: `${mainArtist} ${cleanSong}` });
+        const res = await fetch(`https://lrclib.net/api/search?${searchParams}`, {
           headers: { 'User-Agent': 'ArasPersonalSite/1.0' }
         });
-        if (!res.ok) {
-          lyricsCache.set(key, []);
-          return [];
+        if (res.ok) {
+          const results = await res.json();
+          const syncedItem = Array.isArray(results) ? results.find((r) => r.syncedLyrics) : null;
+          if (syncedItem?.syncedLyrics) {
+            const lines = parseLRC(syncedItem.syncedLyrics);
+            lyricsCache.set(key, lines);
+            return lines;
+          }
         }
-        const data = await res.json();
-        const lines = parseLRC(data.syncedLyrics || '');
-        lyricsCache.set(key, lines);
-        return lines;
-      } catch {
-        lyricsCache.set(key, []);
-        return [];
-      }
+      } catch {}
+
+      lyricsCache.set(key, []);
+      return [];
     }
 
     function updateLyrics() {
@@ -943,21 +1338,21 @@
       const now = Date.now();
       const pos = now - trackStart;
 
-      if (pos < 0 || pos > (trackEnd - trackStart) + 2000) {
+      if (pos < -1000 || pos > (trackEnd - trackStart) + 3000) {
         lyricsPanel.hidden = true;
         return;
       }
 
-      // binary search for current line
+      const clampedPos = Math.max(0, pos);
       let lo = 0, hi = lyricsLines.length;
       while (lo < hi) {
         const mid = (lo + hi) >>> 1;
-        if (lyricsLines[mid].time <= pos) lo = mid + 1;
+        if (lyricsLines[mid].time <= clampedPos) lo = mid + 1;
         else hi = mid;
       }
       const idx = lo - 1;
       const current = idx >= 0 ? lyricsLines[idx] : null;
-      const nextTime = lyricsLines[lo]?.time ?? (trackEnd - trackStart);
+      const nextTime = lyricsLines[lo]?.time ?? Math.max(clampedPos + 1000, trackEnd - trackStart);
 
       lyricsPanel.hidden = false;
 
@@ -966,14 +1361,12 @@
         lyricGap.hidden = true;
         lyricText.textContent = current.text;
 
-        // sweep highlight (how far through this line)
         const lineStart = current.time;
         const lineDur = Math.max(1, nextTime - lineStart);
-        const linePos = Math.min(1, Math.max(0, (pos - lineStart) / lineDur));
+        const linePos = Math.min(1, Math.max(0, (clampedPos - lineStart) / lineDur));
         const bgPos = 100 - (linePos * 100);
         lyricText.style.backgroundPosition = `${bgPos}% 0`;
       } else {
-        // instrumental gap
         lyricText.hidden = true;
         lyricGap.hidden = false;
         lyricText.textContent = '';
@@ -1022,12 +1415,10 @@
         const data = json.data;
         const status = data.discord_status || 'offline';
 
-        // Status indicator
         statusDot.style.background = statusColors[status] || statusColors.offline;
         statusEl.style.color = statusColors[status] || statusColors.offline;
         statusText.textContent = status.charAt(0).toUpperCase() + status.slice(1);
 
-        // Spotify
         if (data.listening_to_spotify && data.spotify) {
           const s = data.spotify;
           widget.hidden = false;
@@ -1044,16 +1435,14 @@
             trackLink.href = `https://open.spotify.com/track/${s.track_id}`;
             coverWrap.classList.add('spinning');
 
-            // load lyrics for new track
             stopLyrics();
             const durationSec = (s.timestamps.end - s.timestamps.start) / 1000;
             const lines = await fetchLyrics(s.artist, s.song, durationSec);
-            if (s.track_id === currentTrackId) { // still same track
+            if (s.track_id === currentTrackId) {
               lyricsLines = lines;
               if (lines.length) startLyricsLoop();
             }
           } else {
-            // same track – keep lyrics running
             if (lyricsLines.length && !lyricsInterval) startLyricsLoop();
           }
           updateProgress(s);
